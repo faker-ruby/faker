@@ -91,7 +91,7 @@ GEM
     unicode-display_width (3.3.0)
       unicode-emoji (~> 4.3)
     unicode-emoji (4.3.0)
-    yard (0.9.46)
+    yard (0.9.47)
 
 PLATFORMS
   arm64-darwin
@@ -163,7 +163,7 @@ CHECKSUMS
   tsort (0.2.0) sha256=9650a793f6859a43b6641671278f79cfead60ac714148aabe4e3f0060480089f
   unicode-display_width (3.3.0) sha256=4b7aa66a4b11db50f6f7e98411215cd0dd10eaecb665d36eec5bcacb3fa0b613
   unicode-emoji (4.3.0) sha256=11c02fa73290378c066bb0562cd4c87d8e1b706fbbe0059ca12746a4244de8ce
-  yard (0.9.46) sha256=9b1ee37b5da942811dc584d8bb2dfd0efca0a72c44be30bf8282c34955902855
+  yard (0.9.47) sha256=5da92c42b3846ba34185dc70c78d3be5396d2d62f59521b59674e65a1c33af1f
 
 BUNDLED WITH
   4.0.15
