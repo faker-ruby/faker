@@ -10,11 +10,15 @@ module Faker
       # @return [String]
       #
       # @example
-      #   Faker::Code.npi #=> "9804062802"
+      #   Faker::Code.npi #=> "1234567893"
       #
       # @faker.version 1.9.4
       def npi
-        rand(10**10).to_s.rjust(10, '0')
+        # The first digit identifies the entity type (1 for individuals,
+        # 2 for organizations) and the last digit is a Luhn check digit
+        # computed with the 80840 prefix.
+        partial = "#{rand(1..2)}#{Array.new(8) { rand(0..9) }.join}"
+        "#{partial}#{generate_npi_check_digit(partial)}"
       end
 
       ##
@@ -285,6 +289,18 @@ module Faker
         total = values.chars.zip(weight).collect { |a, b| a.to_i * b.to_i }.inject(:+)
         total += 4 if prefix == 'T'
         %w[A B C D E F G H I Z J][10 - total % 11]
+      end
+
+      def generate_npi_check_digit(partial)
+        sum = "80840#{partial}".reverse.chars.each_with_index.sum do |char, index|
+          digit = char.to_i
+          if index.even?
+            digit *= 2
+            digit -= 9 if digit > 9
+          end
+          digit
+        end
+        (10 - (sum % 10)) % 10
       end
 
       def generate_sin_check_digit(digits)

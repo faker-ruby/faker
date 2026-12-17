@@ -8,7 +8,22 @@ class TestFakerCode < Test::Unit::TestCase
   end
 
   def test_npi_regexp
-    assert_match(/[0-9]{10}/, @tester.npi)
+    assert_match(/\A[12][0-9]{9}\z/, @tester.npi)
+  end
+
+  def test_npi_check_digit
+    100.times do
+      npi = @tester.npi
+      sum = "80840#{npi[0, 9]}".reverse.chars.each_with_index.sum do |char, index|
+        digit = char.to_i
+        if index.even?
+          digit *= 2
+          digit -= 9 if digit > 9
+        end
+        digit
+      end
+      assert_equal (10 - (sum % 10)) % 10, npi[9].to_i, "invalid check digit for #{npi}"
+    end
   end
 
   def test_deterministic_npi
