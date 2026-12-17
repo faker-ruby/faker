@@ -1,7 +1,7 @@
 # Faker::Code
 
 ```ruby
-Faker::Code.npi #=> "0000126252"
+Faker::Code.npi #=> "1234567893"
 
 Faker::Code.isbn #=> "759021701-8"
 
