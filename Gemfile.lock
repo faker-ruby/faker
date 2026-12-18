@@ -86,7 +86,7 @@ GEM
     simplecov (1.2.0)
     test-unit (3.7.9)
       power_assert
-    timecop (0.9.11)
+    timecop (0.9.12)
     tsort (0.2.0)
     unicode-display_width (3.3.0)
       unicode-emoji (~> 4.3)
@@ -159,7 +159,7 @@ CHECKSUMS
   ruby-progressbar (1.13.0) sha256=80fc9c47a9b640d6834e0dc7b3c94c9df37f08cb072b7761e4a71e22cff29b33
   simplecov (1.2.0) sha256=ea6acd05eece5a41990e2a5171c57d15700d329326c7666c85ee8c6a0dd0977e
   test-unit (3.7.9) sha256=c4c555038bcc3d12157f5fc4bd57366ecd5bef55ea0fd8457e726af768f5d857
-  timecop (0.9.11) sha256=41284dc6e5041f2184f781ace766f942108c842f8d8c1386a26e6343decc7542
+  timecop (0.9.12) sha256=f6848df2b1c54a3a4172db519f00c5cccd8e7ca91670f7940217b67f998b6ce7
   tsort (0.2.0) sha256=9650a793f6859a43b6641671278f79cfead60ac714148aabe4e3f0060480089f
   unicode-display_width (3.3.0) sha256=4b7aa66a4b11db50f6f7e98411215cd0dd10eaecb665d36eec5bcacb3fa0b613
   unicode-emoji (4.3.0) sha256=11c02fa73290378c066bb0562cd4c87d8e1b706fbbe0059ca12746a4244de8ce
