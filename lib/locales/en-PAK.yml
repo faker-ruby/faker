@@ -334,7 +334,104 @@ en-PAK:
         - "#{first_name} #{last_name} #{last_name}"
     address:
       postcode:
-        - "####0"
+        - "1####"
+        - "2####"
+        - "3####"
+        - "4####"
+        - "5####"
+        - "6####"
+        - "7####"
+        - "8####"
+        - "9####"
+      building_number:
+        - "#"
+        - "##"
+        - "###"
+      street_suffix:
+        - Road
+        - Street
+        - Avenue
+        - Boulevard
+        - Lane
+        - Bazaar
+        - Chowk
+        - Colony
+        - Town
+        - Block
+        - Park
+        - Gardens
+      street_name:
+        - "#{Name.first_name} #{street_suffix}"
+        - "#{Name.last_name} #{street_suffix}"
+      street_address:
+        - "#{building_number} #{street_name}"
+        - "House #{building_number}, #{street_name}"
+        - "Plot #{building_number}, #{street_name}"
+      secondary_address:
+        - "Flat ##"
+        - "Flat ###"
+        - "Floor #"
+        - "Office ##"
+      city:
+        - Karachi
+        - Lahore
+        - Faisalabad
+        - Rawalpindi
+        - Gujranwala
+        - Peshawar
+        - Multan
+        - Hyderabad
+        - Islamabad
+        - Quetta
+        - Bahawalpur
+        - Sargodha
+        - Sialkot
+        - Sukkur
+        - Larkana
+        - Sheikhupura
+        - Rahim Yar Khan
+        - Jhang
+        - Dera Ghazi Khan
+        - Gujrat
+        - Sahiwal
+        - Wah Cantonment
+        - Mardan
+        - Kasur
+        - Okara
+        - Mingora
+        - Nawabshah
+        - Chiniot
+        - Sadiqabad
+        - Mirpur Khas
+        - Burewala
+        - Kohat
+        - Khanewal
+        - Dera Ismail Khan
+        - Turbat
+        - Muzaffargarh
+        - Abbottabad
+        - Mandi Bahauddin
+        - Jacobabad
+        - Jhelum
+        - Khairpur
+        - Khuzdar
+        - Pakpattan
+        - Hub
+        - Attock
+        - Vehari
+        - Chakwal
+        - Mansehra
+        - Nowshera
+        - Mianwali
+        - Charsadda
+        - Bannu
+        - Swabi
+        - Narowal
+        - Gwadar
+        - Muzaffarabad
+        - Mirpur
+        - Gilgit
+        - Skardu
       state:
         - Balochistan
         - Khyber Pakhtunkhwa
@@ -351,6 +448,9 @@ en-PAK:
         - ICT
         - AJK
         - GB
+      full_address:
+        - "#{street_address}, #{city} #{postcode}"
+        - "#{secondary_address}, #{street_address}, #{city} #{postcode}"
       default_country:
         - Pakistan
         - Islamic Republic of Pakistan
