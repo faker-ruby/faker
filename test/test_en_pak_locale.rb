@@ -21,6 +21,22 @@ class TestEnPakLocale < Test::Unit::TestCase
     assert_match(/\A(Pakistan|Islamic Republic of Pakistan)\z/, Faker::Address.default_country)
   end
 
+  def test_en_pak_address_methods
+    assert_kind_of String, Faker::Address.city
+    assert_kind_of String, Faker::Address.street_name
+    assert_kind_of String, Faker::Address.street_address
+    assert_kind_of String, Faker::Address.secondary_address
+    assert_kind_of String, Faker::Address.building_number
+    assert_kind_of String, Faker::Address.full_address
+    assert_match(/\A[1-9]\d{4}\z/, Faker::Address.postcode)
+    assert_includes Faker::Base.fetch_all('address.city'), Faker::Address.city
+    assert_match(/(Road|Street|Avenue|Boulevard|Lane|Bazaar|Chowk|Colony|Town|Block|Park|Gardens)\z/, Faker::Address.street_name)
+  end
+
+  def test_en_pak_postcode_is_five_digits
+    100.times { assert_match(/\A\d{5}\z/, Faker::Address.zip_code) }
+  end
+
   def test_en_pak_company_methods
     assert_kind_of String, Faker::Company.suffix
   end
