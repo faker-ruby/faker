@@ -24,7 +24,9 @@ class TestNlLocale < Test::Unit::TestCase
     assert_kind_of String, Faker::Address.street_name
     assert_kind_of String, Faker::Address.street_address
     assert_kind_of String, Faker::Address.default_country
-    assert_match(/\A[1-9][0-9]{3} [A-Z]{2}(?<!SA|SS|SD)\z/, Faker::Address.postcode)
+    200.times do
+      assert_match(/\A[1-9][0-9]{3} [A-Z]{2}(?<!SA|SS|SD)\z/, Faker::Address.postcode)
+    end
     assert_equal('Nederland', Faker::Address.default_country)
   end
 

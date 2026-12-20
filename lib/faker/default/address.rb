@@ -114,6 +114,8 @@ module Faker
       #
       # @faker.version 0.3.0
       def zip_code(state_abbreviation: '')
+        return nl_post_code if state_abbreviation.empty? && Faker::Config.locale.to_s == 'nl'
+
         if state_abbreviation.empty?
           letterified_string = letterify(fetch('address.postcode'))
           return numerify(letterified_string, leading_zero: true)
@@ -342,6 +344,19 @@ module Faker
         attrs.map do |attr|
           { "#{attr}": attrs_params[attr] ? send(attr, **attrs_params[attr]) : send(attr) }
         end.reduce({}, :merge)
+      end
+
+      private
+
+      # Dutch postcodes are four digits (the first one non-zero), a space and
+      # two letters. SA, SS and SD are not used, so the letter ranges skip
+      # over them instead of listing every valid combination in the locale.
+      def nl_post_code
+        PositionalGenerator.new(:string) do |gen|
+          gen.int(length: 4)
+          gen.lit(' ')
+          gen.letter(length: 1, ranges: ['AA'...'SA', 'SB'...'SD', 'SE'...'SS', 'ST'..'ZZ'])
+        end.generate
       end
     end
   end

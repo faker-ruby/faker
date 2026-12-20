@@ -441,14 +441,18 @@ class PositionalGenerator
 
       def char
         if @ranges
-          case s = @ranges.sample(random: Faker::Config.random)
-          when Range
-            s.to_a.sample(random: Faker::Config.random)
-          when Array, Set
-            s.sample(random: Faker::Config.random)
-          else
-            raise ArgumentError, "unsupported range type: #{s.inspect}"
+          # Sample from every value in every range, so ranges of very
+          # different sizes (for example 'AA'...'SA' next to 'SB'...'SD')
+          # do not skew the result towards the smallest range.
+          values = @ranges.flat_map do |range|
+            case range
+            when Range, Array, Set
+              range.to_a
+            else
+              raise ArgumentError, "unsupported range type: #{range.inspect}"
+            end
           end
+          values.sample(random: Faker::Config.random)
         else
           Faker::Base.sample(Faker::Base::Letters)
         end
