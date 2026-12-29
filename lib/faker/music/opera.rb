@@ -67,8 +67,10 @@ module Faker
         #
         # @faker.version next
         def mozart
-          fetch('opera.italian.by_wolfgang_amadeus_mozart') +
-            fetch('opera.german.by_wolfgang_amadeus_mozart')
+          sample(
+            Array(translate('faker.opera.italian.by_wolfgang_amadeus_mozart')) +
+              Array(translate('faker.opera.german.by_wolfgang_amadeus_mozart'))
+          )
         end
 
         ##
@@ -107,8 +109,10 @@ module Faker
         #
         # @faker.version next
         def gluck
-          fetch('opera.italian.by_christoph_willibald_gluck') +
-            fetch('opera.french.by_christoph_willibald_gluck')
+          sample(
+            Array(translate('faker.opera.italian.by_christoph_willibald_gluck')) +
+              Array(translate('faker.opera.french.by_christoph_willibald_gluck'))
+          )
         end
 
         ##
