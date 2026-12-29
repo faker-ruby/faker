@@ -12,6 +12,12 @@ class TestFakerCreatureBird < Test::Unit::TestCase
     assert_match(/[A-Z]\w+formes/, @tester.order)
   end
 
+  def test_orders_with_non_en_locale
+    Faker::Base.with_locale(:ja) do
+      assert_includes @common_order_map.keys, @tester.order.to_sym
+    end
+  end
+
   def test_anatomies
     assert_match(/[a-z]+/, @tester.anatomy)
   end
@@ -69,6 +75,21 @@ class TestFakerCreatureBird < Test::Unit::TestCase
     entry = @tester.order_with_common_name specific_order
 
     assert_includes(@common_order_map[specific_order.to_sym], entry[:common_name])
+  end
+
+  def test_order_with_common_name_with_non_en_locale
+    Faker::Base.with_locale(:ja) do
+      entry = @tester.order_with_common_name
+
+      assert_includes @common_order_map.keys, entry[:order].to_sym
+      assert_includes @common_order_map[entry[:order].to_sym], entry[:common_name]
+
+      specific_order = @tester.order
+      specific_entry = @tester.order_with_common_name(specific_order)
+
+      assert_equal specific_order, specific_entry[:order]
+      assert_includes @common_order_map[specific_order.to_sym], specific_entry[:common_name]
+    end
   end
 
   def test_plausible_common_names
