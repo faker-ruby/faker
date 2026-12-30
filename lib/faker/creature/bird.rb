@@ -29,7 +29,7 @@ module Faker
         #
         # @faker.version next
         def order
-          orders = I18n.translate('faker.creature.bird.order_common_map').keys
+          orders = translate('faker.creature.bird.order_common_map').keys
           sample(orders).to_s
         end
 
@@ -193,7 +193,7 @@ module Faker
         #
         # @faker.version next
         def order_with_common_name(tax_order = nil)
-          map = I18n.translate('faker.creature.bird.order_common_map')
+          map = translate('faker.creature.bird.order_common_map')
           o = tax_order.nil? ? order : tax_order
           { order: o, common_name: sample(map[o.to_sym]) }
         end
