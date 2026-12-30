@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require 'time'
+
 module Faker
   class Time < Base
     TIME_RANGES = {
@@ -140,7 +142,7 @@ module Faker
       end
 
       def get_time_object(time)
-        time = ::Time.parse(time) if time.is_a? String
+        time = ::Time.parse(time) if time.is_a?(::String)
         time = time.to_time if time.respond_to?(:to_time)
         time
       end

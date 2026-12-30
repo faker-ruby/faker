@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require 'open3'
+require 'rbconfig'
 require_relative '../../test_helper'
 
 class TestFakerTime < Test::Unit::TestCase
@@ -28,6 +30,25 @@ class TestFakerTime < Test::Unit::TestCase
       assert_operator random_time.to_date, :>=, from, "Expected >= \"#{from}\", but got #{random_time}"
       assert_operator random_time.to_date, :<=, to, "Expected <= \"#{to}\", but got #{random_time}"
     end
+  end
+
+  def test_between_with_string_parameters
+    from = '2020-01-01 00:00:00 UTC'
+    to   = '2020-01-02 00:00:00 UTC'
+
+    deterministically_verify -> { @tester.between(from: from, to: to) }, depth: 5 do |random_time|
+      assert_kind_of Time, random_time
+      assert_operator random_time, :>=, Time.parse(from), "Expected >= \"#{from}\", but got #{random_time}"
+      assert_operator random_time, :<=, Time.parse(to), "Expected <= \"#{to}\", but got #{random_time}"
+    end
+  end
+
+  def test_between_with_string_parameters_when_lazy_loaded
+    lib_path = File.expand_path('../../../lib', __dir__)
+    script = "require 'faker'; result = Faker::Time.between(from: '2020-01-01', to: '2020-01-02'); raise result.class.to_s unless result.is_a?(Time)"
+    output, status = Open3.capture2e({ 'FAKER_LAZY_LOAD' => '1' }, RbConfig.ruby, '-I', lib_path, '-e', script)
+
+    assert_predicate status, :success?, output
   end
 
   def test_forward
